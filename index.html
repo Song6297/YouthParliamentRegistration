@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youth Parliament Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fffff0;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #50C878 0%, #2d5f4f 100%);
+            color: #fffff0;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 15px;
+            opacity: 0.95;
+            line-height: 1.5;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-container {
+            background: #e8e8e0;
+            padding: 0;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: linear-gradient(90deg, #50C878 0%, #2d5f4f 100%);
+            width: 50%;
+            transition: width 0.4s ease;
+        }
+
+        .section-tabs {
+            display: flex;
+            background: #e8e8e0;
+            border-bottom: 2px solid #c0c0b8;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 18px 15px;
+            text-align: center;
+            cursor: pointer;
+            background: #e8e8e0;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            color: #5a5a5a;
+            transition: all 0.3s;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-number {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #c0c0b8;
+            color: #2d2d2d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: #fffff0;
+            color: #50C878;
+        }
+
+        .tab.active .tab-number {
+            background: #50C878;
+            color: #fffff0;
+        }
+
+        .tab.completed .tab-number {
+            background: #2d5f4f;
+            color: #fffff0;
+        }
+
+        .tab:hover:not(.active) {
+            background: #d8d8d0;
+        }
+
+        .form-section {
+            display: none;
+            padding: 40px;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .section-header {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #2d2d2d;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            color: #5a5a5a;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-row.single {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d2d2d;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #c0504d;
+            font-weight: 700;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        input[type="url"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 2px solid #c0c0b8;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fffffb;
+            color: #2d2d2d;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #50C878;
+            box-shadow: 0 0 0 3px rgba(80, 200, 120, 0.1);
+            background: #ffffff;
+        }
+
+        input:hover:not(:focus),
+        select:hover:not(:focus),
+        textarea:hover:not(:focus) {
+            border-color: #50C878;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            line-height: 1.5;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232d2d2d' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 12px 20px;
+            border: 2px solid #c0c0b8;
+            border-radius: 8px;
+            transition: all 0.3s;
+            background: #fffffb;
+        }
+
+        .radio-option:hover {
+            border-color: #50C878;
+            background: #ffffff;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            color: #50C878;
+            font-weight: 600;
+        }
+
+        .radio-option:has(input[type="radio"]:checked) {
+            border-color: #50C878;
+            background: rgba(80, 200, 120, 0.05);
+        }
+
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #50C878;
+        }
+
+        .conditional-field {
+            display: none;
+            margin-top: 12px;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 100px; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .conditional-field.show {
+            display: block;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e8e8e0;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #50C878 0%, #2d5f4f 100%);
+            color: #fffff0;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(80, 200, 120, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #e8e8e0;
+            color: #2d2d2d;
+            padding: 15px 25px;
+        }
+
+        .btn-secondary:hover {
+            background: #d8d8d0;
+        }
+
+        .example-text {
+            font-size: 12px;
+            color: #5a5a5a;
+            font-style: italic;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .example-text::before {
+            content: 'ℹ';
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background: #50C878;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 16px;
+            font-size: 12px;
+            font-style: normal;
+        }
+
+        .field-icon {
+            position: relative;
+        }
+
+        .field-icon input {
+            padding-left: 40px;
+        }
+
+        .icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #5a5a5a;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .header p {
+                font-size: 13px;
+            }
+
+            .form-section {
+                padding: 25px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .tab {
+                font-size: 13px;
+                padding: 15px 10px;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .tab-number {
+                width: 24px;
+                height: 24px;
+                font-size: 12px;
+            }
+
+            .button-group {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .radio-option {
+                width: 100%;
+            }
+        }
+
+        /* Success Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .success-modal {
+            background: #fffff0;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.4s ease;
+            overflow: hidden;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #50C878 0%, #2d5f4f 100%);
+            padding: 30px;
+            text-align: center;
+            color: #fffff0;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #fffff0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 48px;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .modal-header h2 {
+            font-size: 26px;
+            margin: 0 0 8px 0;
+        }
+
+        .modal-header p {
+            font-size: 14px;
+            opacity: 0.95;
+            margin: 0;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-body p {
+            color: #2d2d2d;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .email-list {
+            background: #fffffb;
+            border-left: 4px solid #50C878;
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .email-list h4 {
+            color: #2d5f4f;
+            font-size: 14px;
+            margin: 0 0 10px 0;
+        }
+
+        .email-list ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .email-list li {
+            color: #2d2d2d;
+            font-size: 14px;
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .email-list li::before {
+            content: '✓';
+            color: #2d2d2d;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .modal-footer {
+            padding: 0 30px 30px;
+        }
+
+        .modal-close-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #50C878 0%, #2d5f4f 100%);
+            color: #fffff0;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-close-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(80, 200, 120, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Youth Parliament Registration</h1>
+            <p>Empowering youth to voice their ideas, shape policy discussions, and build the skills needed to become informed future leaders</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="section-tabs">
+            <button class="tab active" onclick="showSection(1)" id="tab1">
+                <span class="tab-number">1</span>
+                <span class="tab-text">Institutional</span>
+            </button>
+            <button class="tab" onclick="showSection(2)" id="tab2">
+                <span class="tab-number">2</span>
+                <span class="tab-text">Individual</span>
+            </button>
+        </div>
+
+        <form id="youthParliamentForm">
+            <!-- Section 1: Institutional Registration -->
+            <div class="form-section active" id="section1">
+                <div class="section-header">
+                    <h2 class="section-title">Institutional Registration</h2>
+                    <p class="section-description">Register your educational institution for Youth Parliament</p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Type of Institution <span class="required">*</span></label>
+                        <select name="institutionType" required onchange="toggleOtherField('institutionType', 'institutionTypeOther')">
+                            <option value="">Select Type</option>
+                            <option value="School">School</option>
+                            <option value="College">College</option>
+                            <option value="University">University</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="text" name="institutionTypeOther" id="institutionTypeOther" class="conditional-field" placeholder="Please specify">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Affiliated to <span class="required">*</span></label>
+                        <select name="affiliatedTo" required onchange="toggleOtherField('affiliatedTo', 'affiliatedToOther')">
+                            <option value="">Select Affiliation</option>
+                            <option value="State Board">State Board</option>
+                            <option value="CBSE">CBSE</option>
+                            <option value="ICSE">ICSE</option>
+                            <option value="University">University</option>
+                            <option value="Autonomous">Autonomous</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="text" name="affiliatedToOther" id="affiliatedToOther" class="conditional-field" placeholder="Please specify">
+                    </div>
+                </div>
+
+                <div class="form-row single">
+                    <div class="form-group">
+                        <label>Institution Address <span class="required">*</span></label>
+                        <textarea name="institutionAddress" required placeholder="Enter complete address with city, state, and PIN code"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Official Email Address <span class="required">*</span></label>
+                        <input type="email" name="officialEmail" required placeholder="example@institution.edu">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Official Contact Number <span class="required">*</span></label>
+                        <input type="tel" name="officialContact" required placeholder="+91 1234567890">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Institution Website <span class="required">*</span></label>
+                        <input type="url" name="institutionWebsite" required placeholder="https://www.example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Year of Establishment <span class="required">*</span></label>
+                        <input type="number" name="yearEstablished" required min="1800" max="2025" placeholder="YYYY">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Total Number of Students <span class="required">*</span></label>
+                        <input type="number" name="totalStudents" required min="1" placeholder="Enter number">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Total Number of Faculty/Staff <span class="required">*</span></label>
+                        <input type="number" name="totalFaculty" required min="1" placeholder="Enter number">
+                    </div>
+                </div>
+
+                <div class="form-row single">
+                    <div class="form-group">
+                        <label>Institution Category <span class="required">*</span></label>
+                        <select name="institutionCategory" required onchange="toggleOtherField('institutionCategory', 'institutionCategoryOther')">
+                            <option value="">Select Category</option>
+                            <option value="Government">Government</option>
+                            <option value="Private">Private</option>
+                            <option value="Aided">Aided</option>
+                            <option value="Semi-Government">Semi-Government</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="text" name="institutionCategoryOther" id="institutionCategoryOther" class="conditional-field" placeholder="Please specify">
+                    </div>
+                </div>
+
+                <div class="section-header" style="margin-top: 40px;">
+                    <h2 class="section-title" style="font-size: 20px;">Coordinator Information</h2>
+                    <p class="section-description">Details of the authorized representative</p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Name of Coordinator <span class="required">*</span></label>
+                        <input type="text" name="coordinatorName" required placeholder="Enter full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Designation <span class="required">*</span></label>
+                        <input type="text" name="coordinatorDesignation" required placeholder="e.g., Principal, HOD, Teacher">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Mobile Number of Coordinator <span class="required">*</span></label>
+                        <input type="tel" name="coordinatorMobile" required placeholder="+91 9876543210">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Alternate Contact Person</label>
+                        <input type="text" name="alternateContact" placeholder="Name and contact number">
+                    </div>
+                </div>
+
+                <div class="form-row single">
+                    <div class="form-group">
+                        <label>Has your institution participated in Youth Parliament or similar events before? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="participatedYes" name="participated" value="Yes" required>
+                                <label for="participatedYes" style="margin: 0; cursor: pointer;">Yes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="participatedNo" name="participated" value="No" required>
+                                <label for="participatedNo" style="margin: 0; cursor: pointer;">No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-primary" onclick="submitInstitutional(event)">Submit Institutional Registration</button>
+                </div>
+            </div>
+
+            <!-- Section 2: Individual Registration -->
+            <div class="form-section" id="section2">
+                <div class="section-header">
+                    <h2 class="section-title">Individual Registration</h2>
+                    <p class="section-description">Register as an individual participant for Youth Parliament</p>
+                </div>
+
+                <div style="background: #fffffb; border-left: 4px solid #50C878; padding: 15px 20px; border-radius: 5px; margin-bottom: 25px;">
+                    <p style="color: #2d2d2d; font-size: 14px; margin: 0;">
+                        <strong>Note:</strong> You can register as an individual without institutional details, or include your institution information by filling Section 1 first.
+                    </p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name <span class="required">*</span></label>
+                        <input type="text" name="fullName" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date of Birth <span class="required">*</span></label>
+                        <input type="date" name="dob" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Gender <span class="required">*</span></label>
+                        <select name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contact No. <span class="required">*</span></label>
+                        <input type="tel" name="contactNo" required placeholder="+91 9876543210">
+                    </div>
+                </div>
+
+                <div class="form-row single">
+                    <div class="form-group">
+                        <label>Email <span class="required">*</span></label>
+                        <input type="email" name="email" required placeholder="your.email@example.com">
+                    </div>
+                </div>
+
+                <div class="form-row single">
+                    <div class="form-group">
+                        <label>Residential Address <span class="required">*</span></label>
+                        <textarea name="residentialAddress" required placeholder="Enter your complete residential address"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>School/College/Institution Name <span class="required">*</span></label>
+                        <input type="text" name="institutionName" required placeholder="Enter institution name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Class <span class="required">*</span></label>
+                        <input type="text" name="class" required placeholder="e.g., Class 10, B.Tech 2nd Year">
+                        <p class="example-text">Ex: Class 6 to B.E/B.Tech/BCA/B.Com/BBA etc.</p>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-primary" onclick="submitIndividualOnly(event)">Submit Individual Registration</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="success-modal">
+            <div class="modal-header">
+                <div class="success-icon">✓</div>
+                <h2 id="modalTitle">Registration Submitted!</h2>
+                <p id="modalSubtitle">Youth Parliament 2025</p>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">Thank you for registering for the Youth Parliament.</p>
+                <div class="email-list" id="emailList" style="display: none;">
+                    <h4>📧 Confirmation emails sent to:</h4>
+                    <ul id="emailListItems"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-close-btn" onclick="closeSuccessModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let section1Valid = false;
+
+        function showSection(sectionNum) {
+            const tabs = document.querySelectorAll('.tab');
+            const sections = document.querySelectorAll('.form-section');
+            const progressBar = document.getElementById('progressBar');
+            
+            tabs.forEach((tab, index) => {
+                if (index + 1 === sectionNum) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                    if (index + 1 < sectionNum && section1Valid) {
+                        tab.classList.add('completed');
+                    }
+                }
+            });
+
+            sections.forEach((section, index) => {
+                if (index + 1 === sectionNum) {
+                    section.classList.add('active');
+                } else {
+                    section.classList.remove('active');
+                }
+            });
+
+            progressBar.style.width = (sectionNum === 1) ? '50%' : '100%';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function validateAndContinue() {
+            console.log('validateAndContinue called');
+            const section1 = document.getElementById('section1');
+            let allValid = true;
+
+            // Validate text inputs, selects, and textareas
+            const textInputs = section1.querySelectorAll('input[required]:not([type="radio"]), select[required], textarea[required]');
+            textInputs.forEach(input => {
+                if (!input.value) {
+                    allValid = false;
+                    input.reportValidity();
+                    console.log('Invalid field:', input.name);
+                }
+            });
+
+            // Validate radio buttons separately
+            const radioGroups = {};
+            section1.querySelectorAll('input[type="radio"][required]').forEach(radio => {
+                if (!radioGroups[radio.name]) {
+                    radioGroups[radio.name] = section1.querySelector(`input[name="${radio.name}"]:checked`);
+                }
+            });
+
+            for (const [name, checked] of Object.entries(radioGroups)) {
+                if (!checked) {
+                    allValid = false;
+                    const firstRadio = section1.querySelector(`input[name="${name}"]`);
+                    if (firstRadio) {
+                        firstRadio.reportValidity();
+                        // Highlight the radio group
+                        const radioGroup = firstRadio.closest('.form-group');
+                        if (radioGroup) {
+                            radioGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            radioGroup.style.animation = 'shake 0.5s';
+                            setTimeout(() => {
+                                radioGroup.style.animation = '';
+                            }, 500);
+                        }
+                    }
+                    console.log('Invalid radio group:', name);
+                }
+            }
+
+            if (allValid) {
+                console.log('Validation passed, moving to section 2');
+                section1Valid = true;
+                showSection(2);
+            } else {
+                console.log('Validation failed - Please fill all required fields');
+                alert('⚠️ Please fill all required fields.\n\nMake sure to select Yes or No for the participation question.');
+            }
+        }
+
+        function toggleOtherField(selectName, fieldId) {
+            const select = document.querySelector(`select[name="${selectName}"]`);
+            const otherField = document.getElementById(fieldId);
+            
+            if (select.value === 'Other') {
+                otherField.classList.add('show');
+                otherField.required = true;
+            } else {
+                otherField.classList.remove('show');
+                otherField.required = false;
+                otherField.value = '';
+            }
+        }
+
+        // Google Apps Script Web App URL
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxSSccLagBn9YZlk6b3UzLVXjkTYkqbW8waISaKGD35So-IEd4qiOxxHXHuLQcD8i-Qsw/exec';
+
+        // Submit institutional registration only
+        function submitInstitutional(event) {
+            console.log('submitInstitutional called');
+            if (event) event.preventDefault();
+            
+            const section1 = document.getElementById('section1');
+            const form = document.getElementById('youthParliamentForm');
+            let allValid = true;
+
+            // Validate text inputs, selects, and textareas
+            const textInputs = section1.querySelectorAll('input[required]:not([type="radio"]), select[required], textarea[required]');
+            textInputs.forEach(input => {
+                if (!input.value) {
+                    allValid = false;
+                    input.reportValidity();
+                    console.log('Invalid field:', input.name);
+                }
+            });
+
+            // Validate radio buttons separately
+            const radioGroups = {};
+            section1.querySelectorAll('input[type="radio"][required]').forEach(radio => {
+                if (!radioGroups[radio.name]) {
+                    radioGroups[radio.name] = section1.querySelector(`input[name="${radio.name}"]:checked`);
+                }
+            });
+
+            for (const [name, checked] of Object.entries(radioGroups)) {
+                if (!checked) {
+                    allValid = false;
+                    const firstRadio = section1.querySelector(`input[name="${name}"]`);
+                    if (firstRadio) {
+                        firstRadio.reportValidity();
+                        // Highlight the radio group
+                        const radioGroup = firstRadio.closest('.form-group');
+                        if (radioGroup) {
+                            radioGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    }
+                    console.log('Invalid radio group:', name);
+                }
+            }
+
+            if (!allValid) {
+                console.log('Validation failed');
+                alert('⚠️ Please fill all required fields.\n\nMake sure to select Yes or No for the participation question.');
+                return;
+            }
+            
+            console.log('Validation passed');
+
+            // Show loading state
+            const submitBtn = event ? event.target : document.querySelector('#section1 .btn-primary');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+
+            // Collect only institutional data
+            const formData = new FormData(form);
+            const data = {
+                registrationType: 'Institutional',
+                institutionType: formData.get('institutionType') || '',
+                institutionTypeOther: formData.get('institutionTypeOther') || '',
+                affiliatedTo: formData.get('affiliatedTo') || '',
+                affiliatedToOther: formData.get('affiliatedToOther') || '',
+                institutionAddress: formData.get('institutionAddress') || '',
+                officialEmail: formData.get('officialEmail') || '',
+                officialContact: formData.get('officialContact') || '',
+                institutionWebsite: formData.get('institutionWebsite') || '',
+                yearEstablished: formData.get('yearEstablished') || '',
+                totalStudents: formData.get('totalStudents') || '',
+                totalFaculty: formData.get('totalFaculty') || '',
+                institutionCategory: formData.get('institutionCategory') || '',
+                institutionCategoryOther: formData.get('institutionCategoryOther') || '',
+                coordinatorName: formData.get('coordinatorName') || '',
+                coordinatorDesignation: formData.get('coordinatorDesignation') || '',
+                coordinatorMobile: formData.get('coordinatorMobile') || '',
+                alternateContact: formData.get('alternateContact') || '',
+                participated: formData.get('participated') || ''
+            };
+
+            console.log('Institutional Data:', data);
+
+            // Send to Google Apps Script
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(() => {
+                const container = document.querySelector('.container');
+                container.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    container.style.transform = 'scale(1)';
+                    showSuccessModal(
+                        'Institutional Registration Submitted!',
+                        'Thank you for registering your institution with the Youth Parliament.',
+                        [data.officialEmail]
+                    );
+                    form.reset();
+                    section1Valid = false;
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }, 200);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('⚠️ There was an error submitting your registration.\n\nPlease check your internet connection and try again.');
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            });
+        }
+
+        // Submit individual registration only (Section 2 only)
+        function submitIndividualOnly(event) {
+            console.log('submitIndividualOnly called');
+            if (event) event.preventDefault();
+            
+            const section2 = document.getElementById('section2');
+            const form = document.getElementById('youthParliamentForm');
+            let allValid = true;
+
+            // Validate section 2 only
+            const inputs2 = section2.querySelectorAll('input[required], select[required], textarea[required]');
+            inputs2.forEach(input => {
+                if (!input.value) {
+                    allValid = false;
+                    input.reportValidity();
+                    console.log('Invalid field in section 2:', input.name);
+                }
+            });
+
+            if (!allValid) {
+                console.log('Validation failed');
+                alert('⚠️ Please fill all required fields in the Individual Registration section.');
+                return;
+            }
+            
+            console.log('Validation passed');
+
+            // Show loading state
+            const submitBtn = event ? event.target : document.querySelector('#section2 .btn-primary');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+
+            // Collect only individual data
+            const formData = new FormData(form);
+            const data = {
+                registrationType: 'Individual',
+                // Individual data
+                fullName: formData.get('fullName') || '',
+                dob: formData.get('dob') || '',
+                gender: formData.get('gender') || '',
+                email: formData.get('email') || '',
+                contactNo: formData.get('contactNo') || '',
+                residentialAddress: formData.get('residentialAddress') || '',
+                institutionName: formData.get('institutionName') || '',
+                class: formData.get('class') || ''
+            };
+
+            console.log('Individual Registration Data:', data);
+
+            // Send to Google Apps Script
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(() => {
+                const container = document.querySelector('.container');
+                container.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    container.style.transform = 'scale(1)';
+                    showSuccessModal(
+                        'Individual Registration Submitted!',
+                        'Thank you for registering for the Youth Parliament. We look forward to your participation!',
+                        [data.email]
+                    );
+                    form.reset();
+                    section1Valid = false;
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }, 200);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('⚠️ There was an error submitting your registration.\n\nPlease check your internet connection and try again.');
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            });
+        }
+
+        // Add smooth focus transitions
+        document.querySelectorAll('input, select, textarea').forEach(element => {
+            element.addEventListener('invalid', function(e) {
+                e.preventDefault();
+                this.classList.add('error');
+                setTimeout(() => this.classList.remove('error'), 2000);
+            });
+        });
+
+        // Success Modal Functions
+        function showSuccessModal(title, message, emails) {
+            const modal = document.getElementById('successModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            const emailList = document.getElementById('emailList');
+            const emailListItems = document.getElementById('emailListItems');
+
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+
+            if (emails && emails.length > 0) {
+                emailListItems.innerHTML = '';
+                emails.forEach(email => {
+                    if (email) {
+                        const li = document.createElement('li');
+                        li.textContent = email;
+                        emailListItems.appendChild(li);
+                    }
+                });
+                emailList.style.display = 'block';
+            } else {
+                emailList.style.display = 'none';
+            }
+
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on overlay click
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSuccessModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeSuccessModal();
+            }
+        });
+    </script>
+</body>
+</html>
